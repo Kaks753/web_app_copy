@@ -55,13 +55,13 @@ window.addEventListener("scroll", () => {
   }
 });
 
-// Back to top button
+// Enhanced back to top button
 const backToTop = document.getElementById("backToTop");
 window.addEventListener("scroll", () => {
   if (window.scrollY > 500) {
-    backToTop.style.display = "flex";
+    backToTop.classList.add("show");
   } else {
-    backToTop.style.display = "none";
+    backToTop.classList.remove("show");
   }
 });
 
@@ -111,39 +111,7 @@ document
 // Auto-rotate testimonials
 setInterval(nextTestimonial, 5000);
 
-// Enhanced Form submission with validation
-document.querySelector("form")?.addEventListener("submit", function (e) {
-  e.preventDefault();
-  
-  const name = this.querySelector('input[name="name"]').value.trim();
-  const email = this.querySelector('input[name="email"]').value.trim();
-  const message = this.querySelector('textarea[name="message"]').value.trim();
-  
-  // Simple validation
-  if (!name || !email || !message) {
-    alert('Please fill in all fields.');
-    return;
-  }
-  
-  if (!email.includes('@')) {
-    alert('Please enter a valid email address.');
-    return;
-  }
-  
-  // Success message with better UX
-  const submitBtn = this.querySelector('button[type="submit"]');
-  const originalText = submitBtn.innerHTML;
-  
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
-  submitBtn.disabled = true;
-  
-  setTimeout(() => {
-    alert("Thank you for your message, " + name + "! I'll get back to you within 24 hours.");
-    this.reset();
-    submitBtn.innerHTML = originalText;
-    submitBtn.disabled = false;
-  }, 1500);
-});
+// Enhanced Form submission - this is handled in HTML with existing script
 
 // Enhanced scroll animations
 const observeElements = new IntersectionObserver(
@@ -168,4 +136,147 @@ document.querySelectorAll("section, .card-hover").forEach((el) => {
 // Add loading animation
 window.addEventListener("load", () => {
   document.body.classList.add("loaded");
+});
+
+// Enhanced skill bar animations
+function animateSkillBars() {
+  const skillBars = document.querySelectorAll('.skill-fill');
+  
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 300);
+        skillObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  skillBars.forEach(bar => {
+    skillObserver.observe(bar);
+  });
+}
+
+// Initialize skill bar animations
+document.addEventListener('DOMContentLoaded', animateSkillBars);
+
+// Add typing effect to main heading
+function typeWriter(element, text, speed = 100) {
+  let i = 0;
+  element.innerHTML = '';
+  
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Initialize typing effect for the main heading
+setTimeout(() => {
+  const mainHeading = document.querySelector('#home h1');
+  if (mainHeading) {
+    const originalText = mainHeading.textContent;
+    typeWriter(mainHeading, originalText, 80);
+  }
+}, 1000);
+
+// Add parallax effect to hero section
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const hero = document.querySelector('#home');
+  if (hero) {
+    const rate = scrolled * -0.5;
+    hero.style.transform = `translateY(${rate}px)`;
+  }
+});
+
+// Enhanced project hover effects
+document.querySelectorAll('.project-link-btn').forEach(btn => {
+  btn.addEventListener('mouseenter', function() {
+    this.style.transform = 'translateY(-3px) scale(1.05)';
+  });
+  
+  btn.addEventListener('mouseleave', function() {
+    this.style.transform = 'translateY(0) scale(1)';
+  });
+});
+
+// Add counter animation for metrics
+function animateCounters() {
+  const counters = document.querySelectorAll('.metric-card .text-2xl');
+  
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseInt(counter.textContent.replace(/\D/g, ''));
+        const suffix = counter.textContent.replace(/\d/g, '');
+        let current = 0;
+        const increment = target / 50;
+        
+        const updateCounter = () => {
+          if (current < target) {
+            current += increment;
+            counter.textContent = Math.floor(current) + suffix;
+            setTimeout(updateCounter, 30);
+          } else {
+            counter.textContent = target + suffix;
+          }
+        };
+        
+        updateCounter();
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.7 });
+  
+  counters.forEach(counter => {
+    counterObserver.observe(counter);
+  });
+}
+
+// Initialize counter animations
+document.addEventListener('DOMContentLoaded', animateCounters);
+
+// Add smooth reveal animations for sections
+const revealElements = document.querySelectorAll('.bg-white, .bg-gray-20');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+});
+
+revealElements.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  revealObserver.observe(el);
+});
+
+// Add enhanced mobile menu animations
+document.getElementById('mobileMenuToggle')?.addEventListener('click', function() {
+  const icon = this.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-times');
+});
+
+document.getElementById('closeMobileMenu')?.addEventListener('click', function() {
+  const toggleIcon = document.querySelector('#mobileMenuToggle i');
+  toggleIcon.classList.add('fa-bars');
+  toggleIcon.classList.remove('fa-times');
 });
