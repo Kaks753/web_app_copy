@@ -301,9 +301,10 @@ nav a:hover::after {
   font-weight: 600;
 }
 
-/* Testimonials carousel */
+/* Testimonials Carousel */
 .testimonials-container {
   overflow: hidden;
+  position: relative;
 }
 
 .testimonials-wrapper {
@@ -313,7 +314,7 @@ nav a:hover::after {
 
 .testimonial-item {
   min-width: 100%;
-  flex-shrink: 0;
+  padding: 0 20px;
 }
 
 .testimonial-card {
@@ -489,30 +490,6 @@ html {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* Back to top */
-.back-to-top {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
-  width: 50px;
-  height: 50px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 50%;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 20px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.back-to-top:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
 }
 
 /* Project Images */

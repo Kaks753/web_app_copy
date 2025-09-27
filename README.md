@@ -87,4 +87,4 @@ Feel free to fork this project and adapt it for your own portfolio. If you find 
 
 ---
 
-**Built with ❤️ by Stephen Muema (Steve Kaks) - Data Scientist in Training**
+**Built by Stephen Muema (Steve Kaks) - Data Scientist in Training**
